@@ -10,9 +10,6 @@
   const query = new URLSearchParams(location.search);
   if (query.has('idle')) SET.idleSeconds = Math.max(0, +query.get('idle') || 0);
   if (query.has('warn')) SET.idleWarningSeconds = Math.max(0, +query.get('warn') || 0);
-  // Вариант оглавления: из настроек или из адреса (?home=a | ?home=b)
-  const homeLayout = String(query.get('home') || SET.homeLayout || 'a').toLowerCase() === 'b' ? 'b' : 'a';
-  document.getElementById('app').dataset.home = homeLayout;
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 

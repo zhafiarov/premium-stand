@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>ART Bereke Premium — стенд</title>
+  <link rel="stylesheet" href="css/stand.css">
+</head>
+<body>
+  <div class="app" id="app" data-view="home">
+
+    <main class="home" id="home">
+      <div class="home-side">
+        <img class="home-logo" id="homeLogo" src="assets/logo.png" alt="Bereke Bank" draggable="false">
+        <div class="mark mark-blue">
+          <h1 class="home-title" id="homeTitle"></h1>
+          <p class="home-lead" id="homeLead"></p>
+        </div>
+        <div class="mark mark-green">
+          <svg class="tap" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="tap-ring tap-ring-2" cx="32" cy="32" r="27"/>
+            <circle class="tap-ring tap-ring-1" cx="32" cy="32" r="17"/>
+            <circle class="tap-dot" cx="32" cy="32" r="7"/>
+          </svg>
+          <p class="home-hint" id="homeHint"></p>
+        </div>
+      </div>
+      <nav class="tiles" id="tiles" aria-label="Оглавление"></nav>
+    </main>
+
+    <div class="deck" id="deck"></div>
+
+    <nav class="rail" id="rail" aria-label="Темы"></nav>
+
+    <div class="idle" id="idle" role="status" aria-live="polite" hidden>
+      <span class="idle-text">Возврат к оглавлению через <b id="idleCount">15</b> с</span>
+      <button class="idle-stay" id="idleStay" type="button">Остаться</button>
+    </div>
+
+    <div class="flood" id="flood" aria-hidden="true"></div>
+  </div>
+
+  <script src="js/content.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

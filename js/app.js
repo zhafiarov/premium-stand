@@ -315,6 +315,13 @@
 
   function playVideo(i) {
     cancelAnimationFrame(raf);
+    if (stageOf(i) && stageOf(i).dataset.state === 'loading') {
+      // Браузер мог отложить загрузку (вкладка была в фоне): открытие слайда запускает её,
+      // а дальше сработает loadedmetadata или error
+      const kick = videoOf(i).play();
+      if (kick) kick.catch(() => {});
+      return;
+    }
     if (!isReady(i)) return;
     const video = videoOf(i);
     const bar = slideEls[i].querySelector('.progress i');
@@ -557,9 +564,17 @@
     const rem = rootPx();
     const found = slideEls.map((el) => {
       const blocks = el.querySelector('.blocks');
+      const cards = [...blocks.children];
+      // Высоту считаем по раскладке, а не по scrollHeight: тот учитывает сдвиги
+      // анимации появления и во время перехода дал бы ложное «не помещается»
+      const overflows = () => {
+        const gap = parseFloat(getComputedStyle(blocks).rowGap) || 0;
+        const used = cards.reduce((sum, card) => sum + card.offsetHeight, 0) + gap * (cards.length - 1);
+        return used > blocks.clientHeight + 1;
+      };
       let f = FIT_MAX;
       blocks.style.setProperty('--fit', f);
-      while (blocks.scrollHeight > blocks.clientHeight + 1 && f > FIT_MIN) {
+      while (overflows() && f > FIT_MIN) {
         f = +(f - 0.01).toFixed(2);
         blocks.style.setProperty('--fit', f);
       }
@@ -580,11 +595,11 @@
     const tiles = [...tilesEl.children];
     const gap = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.6;
     const collides = () =>
-      tiles.some(
-        (t) =>
-          t.querySelector('.tile-title').getBoundingClientRect().top <
-          t.querySelector('.tile-icon').getBoundingClientRect().bottom + gap
-      );
+      tiles.some((t) => {
+        const title = t.querySelector('.tile-title');
+        const icon = t.querySelector('.tile-icon');
+        return title.offsetTop < icon.offsetTop + icon.offsetHeight + gap;
+      });
     let f = 1;
     tilesEl.style.setProperty('--tile-fit', f);
     while (collides() && f > 0.7) {
@@ -602,7 +617,7 @@
       let f = 1;
       title.style.setProperty('--title-fit', f);
       if (!landscape) return;
-      const wraps = () => title.getBoundingClientRect().height > parseFloat(getComputedStyle(title).lineHeight) * 1.5;
+      const wraps = () => title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) * 1.5;
       while (wraps() && f > 0.8) {
         f = +(f - 0.02).toFixed(2);
         title.style.setProperty('--title-fit', f);

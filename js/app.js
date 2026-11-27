@@ -77,6 +77,27 @@
   $('homeLead').innerHTML = typo(DATA.home.lead);
   $('homeHint').innerHTML = typo(DATA.home.hint);
 
+  // QR-код оценки стенда: на оглавлении — в синей плашке, на слайдах — в колонке QR
+  if (DATA.rate) {
+    home.classList.add('has-rate');
+    $('homeTitle').parentElement.insertAdjacentHTML(
+      'beforeend',
+      `<div class="home-rate"><img class="home-rate-img" src="${DATA.rate.image}" alt="QR-код" draggable="false">` +
+        `<p class="home-rate-text"><b>${typo(DATA.rate.title)}</b>` +
+        `<span class="home-rate-long">${typo(DATA.rate.homeText || DATA.rate.caption)}</span>` +
+        `<span class="home-rate-short">${typo(DATA.rate.caption)}</span></p></div>`
+    );
+  }
+
+  function qrCard(qr) {
+    if (!qr) return '';
+    return (
+      `<div class="qr-card"><span class="qr-title">${typo(qr.title)}</span>` +
+      `<img class="qr-img" src="${qr.image}" alt="QR-код" draggable="false">` +
+      `<span class="qr-cap">${typo(qr.caption)}</span></div>`
+    );
+  }
+
   const slideEls = [];
   const railBtns = [];
 
@@ -121,11 +142,7 @@
     const el = document.createElement('section');
     el.className = 'slide';
     el.dataset.index = i;
-    const qr = s.qr
-      ? `<div class="qr-card"><span class="qr-title">${typo(s.qr.title)}</span>` +
-        `<img class="qr-img" src="${s.qr.image}" alt="QR-код" draggable="false">` +
-        `<span class="qr-cap">${typo(s.qr.caption)}</span></div>`
-      : '';
+    const qr = qrCard(s.qr) + qrCard(DATA.rate);
     el.innerHTML =
       `<header class="slide-head"><div>` +
       `<p class="slide-eyebrow">${typo(s.eyebrow)}</p>` +
@@ -135,7 +152,7 @@
       `<img class="slide-logo" src="assets/logo.png" alt="Bereke Bank" draggable="false"></div></header>` +
       `<div class="slide-body">` +
       `<div class="blocks">${s.blocks.map((b, n) => blockHTML(b, n + 1)).join('')}</div>` +
-      `<aside class="media${s.qr ? ' has-qr' : ''}">${qr}` +
+      `<aside class="media${qr ? ' has-qr' : ''}">` +
       `<div class="stage" data-state="${s.video ? 'loading' : 'empty'}">` +
       `<div class="screen"><video muted loop playsinline preload="metadata" disablepictureinpicture></video>` +
       `<span class="progress"><i></i></span><span class="paused"><span>${UI.play}</span></span></div>` +
@@ -145,7 +162,9 @@
       (s.video ? `<code class="ph-file">${s.video}</code>` : '') +
       `</div>` +
       `<button type="button" class="expand" aria-label="Развернуть видео">${UI.open}${UI.close}</button>` +
-      `</div></aside></div>`;
+      `</div>` +
+      (qr ? `<div class="qr-col">${qr}</div>` : '') +
+      `</aside></div>`;
     deck.append(el);
     slideEls.push(el);
 

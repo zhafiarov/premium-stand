@@ -188,6 +188,60 @@ button:focus-visible {
   text-wrap: pretty;
 }
 
+/* QR-код оценки стенда — внизу синей плашки */
+.home.has-rate .mark-blue {
+  flex: 2.9 1 0;
+  justify-content: flex-start;
+}
+
+.home.has-rate .mark-green {
+  padding-block: 1.9rem;
+}
+
+.home.has-rate .home-lead {
+  margin-top: 1.1rem;
+  font-size: 1.3rem;
+}
+
+.home-rate {
+  display: grid;
+  grid-template-columns: 10.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: auto;
+}
+
+.home-rate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.home-rate-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.28;
+  font-weight: 500;
+  color: var(--on-blue-soft);
+}
+
+.home-rate-text b {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 1.5rem;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.home-rate-short {
+  display: none;
+}
+
 .home-hint {
   margin: 0;
   font-size: 1.6rem;
@@ -594,8 +648,16 @@ button:focus-visible {
   min-height: 0;
 }
 
+/* Видео, справа от него — колонка QR-кодов */
 .media.has-qr {
-  grid-template-columns: 13.4rem auto;
+  grid-template-columns: auto 13.4rem;
+}
+
+.qr-col {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
 }
 
 .stage {
@@ -824,23 +886,27 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.95rem;
+  gap: 0.7rem;
   min-height: 0;
-  padding: 1.4rem 1.2rem;
+  padding: 1.1rem 1rem;
   border-radius: 2.2rem;
   background: var(--card);
   text-align: center;
 }
 
 .qr-title {
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.012em;
 }
 
+/* Код занимает всю ширину карточки, а если карточек две и по высоте тесно — ужимается */
 .qr-img {
-  width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
   height: auto;
   aspect-ratio: 1;
   border-radius: 0.9rem;
@@ -848,7 +914,7 @@ button:focus-visible {
 }
 
 .qr-cap {
-  font-size: 1.08rem;
+  font-size: 1rem;
   line-height: 1.26;
   color: var(--muted);
   text-wrap: balance;
@@ -1051,6 +1117,55 @@ button:focus-visible {
     font-size: 1.45rem;
   }
 
+  /* С QR-кодом оценки синяя плашка делится надвое: текст слева, код справа */
+  .home.has-rate .home-side {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    grid-template-rows: auto 19rem;
+  }
+
+  .home.has-rate .mark-blue {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 10.4rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 1.6rem;
+  }
+
+  .home.has-rate .mark-green {
+    padding-block: 1.8rem;
+  }
+
+  .home.has-rate .home-title {
+    font-size: 3rem;
+  }
+
+  .home.has-rate .home-lead {
+    align-self: end;
+    margin-top: 0;
+    font-size: 1.2rem;
+  }
+
+  .home-rate {
+    grid-area: 1 / 2 / 3 / 3;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 0.7rem;
+    margin-top: 0;
+    text-align: center;
+  }
+
+  .home-rate-text b {
+    margin-bottom: 0.2rem;
+    font-size: 1.3rem;
+  }
+
+  .home-rate-long {
+    display: none;
+  }
+
+  .home-rate-short {
+    display: inline;
+  }
+
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -1098,7 +1213,7 @@ button:focus-visible {
   }
 
   .media.has-qr {
-    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 17rem;
   }
 
   .stage {

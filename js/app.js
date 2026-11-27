@@ -83,16 +83,14 @@
     $('homeTitle').parentElement.insertAdjacentHTML(
       'beforeend',
       `<div class="home-rate"><img class="home-rate-img" src="${DATA.rate.image}" alt="QR-код" draggable="false">` +
-        `<p class="home-rate-text"><b>${typo(DATA.rate.title)}</b>` +
-        `<span class="home-rate-long">${typo(DATA.rate.homeText || DATA.rate.caption)}</span>` +
-        `<span class="home-rate-short">${typo(DATA.rate.caption)}</span></p></div>`
+        `<p class="home-rate-text"><b>${typo(DATA.rate.title)}</b>${typo(DATA.rate.caption)}</p></div>`
     );
   }
 
-  function qrCard(qr) {
+  function qrCard(qr, kind = '') {
     if (!qr) return '';
     return (
-      `<div class="qr-card"><span class="qr-title">${typo(qr.title)}</span>` +
+      `<div class="qr-card${kind ? ' ' + kind : ''}"><span class="qr-title">${typo(qr.title)}</span>` +
       `<img class="qr-img" src="${qr.image}" alt="QR-код" draggable="false">` +
       `<span class="qr-cap">${typo(qr.caption)}</span></div>`
     );
@@ -142,7 +140,7 @@
     const el = document.createElement('section');
     el.className = 'slide';
     el.dataset.index = i;
-    const qr = qrCard(s.qr) + qrCard(DATA.rate);
+    const qr = qrCard(s.qr) + qrCard(DATA.rate, 'qr-rate');
     el.innerHTML =
       `<header class="slide-head"><div>` +
       `<p class="slide-eyebrow">${typo(s.eyebrow)}</p>` +

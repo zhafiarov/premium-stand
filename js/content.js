@@ -58,7 +58,7 @@ window.STAND = {
       qr: {
         image: 'assets/qr-1.svg',
         title: 'Попробуйте сами',
-        caption: 'Оформление карты в приложении Bereke',
+        caption: 'Оформление мультивалютной карты в приложении Bereke',
       },
       blocks: [
         {

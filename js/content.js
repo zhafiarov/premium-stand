@@ -44,6 +44,12 @@ window.STAND = {
       short: 'Мультивалютные карты',
       video: 'video/1.mp4',
       videoNote: 'экран мультивалютной карты в приложении Bereke',
+      // QR ведёт на https://banking.berekebank.kz/cards/issue_info?id=96
+      qr: {
+        image: 'assets/qr-1.svg',
+        title: 'Попробуйте сами',
+        caption: 'Оформление карты в приложении Bereke',
+      },
       blocks: [
         {
           title: 'Решение и преимущества',
@@ -108,6 +114,12 @@ window.STAND = {
       short: 'Программа привилегий',
       video: 'video/3.mp4',
       videoNote: 'экран уровня и сравнения уровней в приложении Bereke',
+      // QR ведёт на https://banking.berekebank.kz/premium-cabinet/promo
+      qr: {
+        image: 'assets/qr-3.svg',
+        title: 'Попробуйте сами',
+        caption: 'Программа привилегий в приложении Bereke',
+      },
       blocks: [
         {
           title: 'Решение и преимущества',
@@ -144,6 +156,12 @@ window.STAND = {
       short: 'Компенсация онлайн',
       video: 'video/4.mp4',
       videoNote: 'оформление компенсации по клику в приложении Bereke',
+      // QR ведёт на https://banking.berekebank.kz/premium-cabinet/compensation
+      qr: {
+        image: 'assets/qr-4.svg',
+        title: 'Попробуйте сами',
+        caption: 'Компенсация онлайн в приложении Bereke',
+      },
       blocks: [
         {
           title: 'Решение и преимущества',
@@ -220,6 +238,7 @@ window.STAND = {
       short: 'Портфель под цель',
       video: 'video/6.mp4',
       videoNote: 'постановка финансовой цели в приложении Bereke',
+      // QR ведёт на https://banking.berekebank.kz/binvest/goalPlanner
       qr: {
         image: 'assets/qr.png',
         title: 'Попробуйте сами',
